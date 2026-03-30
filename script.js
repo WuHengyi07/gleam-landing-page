@@ -149,12 +149,13 @@ startCarousel();
 updateCarousel(0);
 
 function updateBilling(billingCycle) {
+  if (!priceValues.length) return;
   const periodText =
     billingCycle === "annual" ? "/ month (annual billing)" : "/ month";
 
   priceValues.forEach((value) => {
-    const nextValue =
-      billingCycle === "annual" ? value.dataset.annual : value.dataset.monthly;
+    const nextValue = billingCycle === "annual" ? value.dataset.annual : value.dataset.monthly;
+    if (!nextValue) return;
     value.textContent = nextValue;
   });
 
@@ -163,12 +164,16 @@ function updateBilling(billingCycle) {
   });
 }
 
-toggleBtns.forEach((button) => {
-  button.addEventListener("click", () => {
-    toggleBtns.forEach((btn) => btn.classList.remove("active"));
-    button.classList.add("active");
-    updateBilling(button.dataset.billing || "monthly");
+if (toggleBtns.length) {
+  toggleBtns.forEach((button) => {
+    button.addEventListener("click", () => {
+      toggleBtns.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+      updateBilling(button.dataset.billing || "monthly");
+    });
   });
-});
+}
 
-updateBilling("monthly");
+if (toggleBtns.length) {
+  updateBilling("monthly");
+}
