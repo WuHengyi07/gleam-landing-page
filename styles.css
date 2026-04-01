@@ -846,25 +846,13 @@ a {
 
 .raw-list li {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
-  align-items: start;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
   border: 1px solid #e8edf3;
   border-radius: 12px;
   background: #fbfcfd;
-  padding: 10px 11px;
-}
-
-.source-pill {
-  min-height: 24px;
-  border-radius: 999px;
-  border: 1px solid #dce4ed;
-  background: #fff;
-  color: #5f6b7b;
-  padding: 0 9px;
-  font-size: 11px;
-  display: inline-flex;
-  align-items: center;
+  padding: 11px 12px;
 }
 
 .raw-list strong {
@@ -885,6 +873,7 @@ a {
   font-size: 13px;
   color: #24303e;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .normalized-title {
