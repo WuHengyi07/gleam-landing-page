@@ -10,12 +10,49 @@ const carouselDots = Array.from(document.querySelectorAll(".carousel-dot"));
 const toggleBtns = document.querySelectorAll(".toggle-btn");
 const priceValues = document.querySelectorAll(".price-value");
 const pricePeriods = document.querySelectorAll(".price-period");
+const menuToggle = document.querySelector(".menu-toggle");
+const mobileDrawer = document.querySelector(".mobile-drawer");
+const mobileCloseTargets = document.querySelectorAll("[data-mobile-close]");
+const mobileNavLinks = document.querySelectorAll(".mobile-drawer a");
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 window.addEventListener("scroll", () => {
   if (!siteHeader) return;
   siteHeader.classList.toggle("scrolled", window.scrollY > 10);
+});
+
+function openMobileMenu() {
+  document.body.classList.add("menu-open");
+  menuToggle?.setAttribute("aria-expanded", "true");
+}
+
+function closeMobileMenu() {
+  document.body.classList.remove("menu-open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+}
+
+menuToggle?.addEventListener("click", () => {
+  const isOpen = document.body.classList.contains("menu-open");
+  if (isOpen) {
+    closeMobileMenu();
+  } else {
+    openMobileMenu();
+  }
+});
+
+mobileCloseTargets.forEach((target) => {
+  target.addEventListener("click", closeMobileMenu);
+});
+
+mobileNavLinks.forEach((link) => {
+  link.addEventListener("click", closeMobileMenu);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeMobileMenu();
+  }
 });
 
 if (!reduceMotion && revealItems.length) {
@@ -144,6 +181,11 @@ carouselDots.forEach((dot, index) => {
 });
 
 window.addEventListener("resize", positionCarousel);
+window.addEventListener("resize", () => {
+  if (window.innerWidth >= 1024 && document.body.classList.contains("menu-open")) {
+    closeMobileMenu();
+  }
+});
 
 startCarousel();
 updateCarousel(0);
